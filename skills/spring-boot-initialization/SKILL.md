@@ -85,7 +85,7 @@ A MongoDB service gets a `compose.yaml` for local development, Flyway migrations
 
    This creates the Gradle build and wrapper, `lombok.config`, the main class, `application.yml` and
    `application-local.yml`, every package with a `package-info.java`, `.claude/` (settings, never-commit hook,
-   rules, code-reviewer agent), `CLAUDE.md`, `README.md`, `docs/`, a GitHub Actions build and Dependabot.
+   stage-new-files hook, rules, code-reviewer agent), `CLAUDE.md`, `README.md`, `docs/`, a GitHub Actions build and Dependabot.
    It also generates `SecurityConfig` (JWT, turned off in the `local` profile), `GlobalExceptionHandler`
    (`ProblemDetail` errors), a `Clock` bean, and security tests. With `postgres` or `mongodb` it adds `compose.yaml`,
    which `bootRun` starts by itself, `db/migration` for Flyway, a Testcontainers configuration, and a JUnit test that
@@ -106,7 +106,9 @@ A MongoDB service gets a `compose.yaml` for local development, Flyway migrations
    `.claude/skills/openspec-*`. It needs Node.js 22.12+ and `npm install -g @fission-ai/openspec@latest`. If either is
    missing, tell the developer what to install rather than installing it yourself.
 
-7. Leave everything uncommitted for the developer to review. The hook blocks commits, and the developer
+7. Leave everything uncommitted for the developer to review, but add every new file to git straight away
+   (`git add`), so nothing is left out of a commit. The `stage-new-files.sh` hook stages new files after each tool
+   call; on a fresh repo, run `git add -A` once after scaffolding. The commit hook blocks commits, and the developer
    wants to look at every file first.
 
 ## Development workflow

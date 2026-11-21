@@ -308,8 +308,8 @@ def main():
         if src.is_file():
             rel = src.relative_to(ASSETS / "claude")
             asset(f"claude/{rel}", f".claude/{rel}")
-    hook = a.dir / ".claude/hooks/block-git-commit.sh"
-    hook.chmod(hook.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    for hook in sorted((a.dir / ".claude/hooks").glob("*.sh")):
+        hook.chmod(hook.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
     java = f"src/main/java/{package_path}"
     write(f"{java}/{main_class}.java", f"""package {a.package};
