@@ -8,6 +8,9 @@ description: Initialize a new Spring Boot microservice under com.bnaqica followi
 Sets up a Spring Boot service so that every service looks the same: same packages, same build, same
 Claude rules. The value is the consistency, so stick to the layout even for a small service.
 
+If the new service uses Spring AI (an LLM, chatbot, RAG or OpenAI), use the `spring-ai-initialization` skill
+instead. It runs this skill's scaffold and adds Spring AI on top.
+
 ## Package layout
 
 Under the base package `com.bnaqica.<project>`, where `<project>` is the project name without hyphens
